@@ -41,7 +41,7 @@ bun run build
 ```
 src/
 ├── components/      # Komponenty (Header, Footer, Newsletter)
-├── pages/          # Stránky (Home, About, Lectures, Contact)
+├── pages/          # Stránky (Home, About, Lectures, Contact, NewsletterConfirmed)
 ├── assets/         # Statické soubory
 ├── App.jsx         # Hlavní komponenta s routingem
 ├── main.jsx        # Entry point
@@ -57,6 +57,16 @@ src/
 - ✅ Kontaktní formulář
 - ✅ Newsletter pro přihlášení k odběru
 - ✅ Připraveno pro integraci platební brány (Stripe/GoPay pro CZK)
+
+## Formuláře
+
+Kontaktní formulář a newsletter odesílá přes [Brevo](https://www.brevo.com/) malé API ve složce `server/`. Na Cloudflare Pages ho spouští `functions/api/[[path]].js`.
+
+1. V Brevo ověřte doménu odesílatele, vytvořte API klíč, seznam pro newsletter a potvrzovací (double opt-in) šablonu s odkazem `{{ params.DOIurl }}`.
+2. Vyplňte nastavení podle `.env.example`: lokálně v `.env`, na Cloudflare Pages v nastavení projektu.
+3. Lokálně spusťte `bun run server` a vedle něj `bun run dev`.
+
+Testy: `bun test`
 
 ## Logo
 

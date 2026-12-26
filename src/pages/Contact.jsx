@@ -1,5 +1,7 @@
 import { useEffect, useState } from 'react'
 import { useSearchParams } from 'react-router-dom'
+import Honeypot from '../components/Honeypot'
+import { submitForm } from '../submitForm'
 
 function Contact() {
   const [searchParams] = useSearchParams()
@@ -24,11 +26,18 @@ function Contact() {
     })
   }
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault()
-    setStatus('sent')
-    setFormData({ name: '', email: '', phone: '', message: '' })
-    setTimeout(() => setStatus(''), 5000)
+    const website = e.target.elements.website.value
+    setStatus('sending')
+    try {
+      await submitForm('/api/contact', { ...formData, course: course ?? '', website })
+      setStatus('sent')
+      setFormData({ name: '', email: '', phone: '', message: '' })
+    } catch (error) {
+      console.error(error)
+      setStatus('error')
+    }
   }
 
   return (
@@ -54,6 +63,7 @@ function Contact() {
               </p>
 
               <form onSubmit={handleSubmit} className="space-y-6">
+                <Honeypot />
                 <div>
                   <label htmlFor="name" className="block text-sm font-medium text-gray-700 mb-2">
                     Jméno *
@@ -113,13 +123,18 @@ function Contact() {
                   ></textarea>
                 </div>
 
-                <button type="submit" className="w-full btn-primary">
-                  Odeslat zprávu
+                <button type="submit" disabled={status === 'sending'} className="w-full btn-primary disabled:opacity-60">
+                  {status === 'sending' ? 'Odesílání…' : 'Odeslat zprávu'}
                 </button>
 
                 {status === 'sent' && (
-                  <div className="bg-green-50 border border-green-200 text-green-800 px-4 py-3 rounded-lg">
+                  <div role="status" className="bg-green-50 border border-green-200 text-green-800 px-4 py-3 rounded-lg">
                     Děkujeme! Vaše zpráva byla odeslána. Brzy se vám ozveme.
+                  </div>
+                )}
+                {status === 'error' && (
+                  <div role="alert" className="bg-red-50 border border-red-200 text-red-800 px-4 py-3 rounded-lg">
+                    Zprávu se nepodařilo odeslat. Zkuste to prosím později.
                   </div>
                 )}
               </form>
