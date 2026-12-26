@@ -69,4 +69,4 @@ Pro přidání skutečné integrace platební brány:
 - **GoPay** - česká brána, populární v ČR
 - **Comgate** - další česká varianta
 
-Tlačítka "Objednat školení" momentálně zobrazují alert - nahraďte funcí `handleBuyClick` skutečnou integrací.
+Tlačítka "Objednat školení" vedou na kontaktní formulář s předvyplněným školením (`/kontakt?skoleni=...`).
