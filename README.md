@@ -41,7 +41,8 @@ bun run build
 ```
 src/
 ├── components/      # Komponenty (Header, Footer, Newsletter)
-├── pages/          # Stránky (Home, About, Lectures, Contact, NewsletterConfirmed)
+├── pages/          # Stránky (Home, About, Lectures, Contact, Order, OrderStatus, NewsletterConfirmed)
+├── data/           # Školení a ceny
 ├── assets/         # Statické soubory
 ├── App.jsx         # Hlavní komponenta s routingem
 ├── main.jsx        # Entry point
@@ -56,7 +57,7 @@ src/
 - ✅ Katalog školení s cenami a možností objednání
 - ✅ Kontaktní formulář
 - ✅ Newsletter pro přihlášení k odběru
-- ✅ Připraveno pro integraci platební brány (Stripe/GoPay pro CZK)
+- ✅ Platba školení přes GoPay
 
 ## Formuláře
 
@@ -72,11 +73,11 @@ Testy: `bun test`
 
 Logo placeholder je připraven v komponentě Header. Pro přidání vlastního loga nahraďte obsah logo divu v `src/components/Header.jsx`.
 
-## Poznámky k platbám
+## Platby přes GoPay
 
-Pro přidání skutečné integrace platební brány:
-- **Stripe** - podporuje CZK, snadná integrace
-- **GoPay** - česká brána, populární v ČR
-- **Comgate** - další česká varianta
+Školení s pevnou cenou se platí online přes GoPay. Individuální konzultace nemá pevnou cenu, a proto vede na kontaktní formulář (`/kontakt?skoleni=...`). Ceny a názvy jsou v `src/data/courses.js`.
 
-Tlačítka "Objednat školení" vedou na kontaktní formulář s předvyplněným školením (`/kontakt?skoleni=...`).
+1. Doplňte `GOPAY_*` a `SITE_URL` podle `.env.example`. GoPay musí na adresu `SITE_URL` dosáhnout, jinak nedorazí oznámení o platbě.
+2. Pro ostré platby nastavte `GOPAY_API_URL` na `https://gate.gopay.cz/api`.
+
+Server nemá databázi, objednávky najdete v účtu GoPay. Po zaplacení přijde email do schránky `MAIL_TO`.

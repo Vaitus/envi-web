@@ -1,45 +1,7 @@
 import { Link } from 'react-router-dom'
+import { courses } from '../data/courses'
 
 function Lectures() {
-  const lectures = [
-    {
-      title: 'Základy odpadového hospodářství',
-      description: 'Úvodní školení zaměřené na legislativu, třídění a nakládání s odpady. Ideální pro začátečníky a pracovníky odpovědné za odpadové hospodářství.',
-      duration: '4 hodiny',
-      price: '2 500 Kč',
-      highlights: [
-        'Přehled aktuální legislativy',
-        'Základní druhy odpadů',
-        'Povinnosti provozovatelů',
-        'Vedení evidence',
-      ],
-    },
-    {
-      title: 'Pokročilé nakládání s odpady',
-      description: 'Podrobné školení pro zkušené pracovníky. Zaměřuje se na komplexní řešení odpadového hospodářství a optimalizaci procesů.',
-      duration: '6 hodin',
-      price: '3 800 Kč',
-      highlights: [
-        'Detailní rozbor legislativy',
-        'Nebezpečné odpady',
-        'Optimalizace nákladů',
-        'Audit odpadového hospodářství',
-      ],
-    },
-    {
-      title: 'Individuální konzultace',
-      description: 'Konzultace na míru vašim specifickým potřebám. Řešíme konkrétní problémy a situace ve vaší firmě nebo organizaci.',
-      duration: '2-8 hodin',
-      price: 'Od 1 500 Kč',
-      highlights: [
-        'Individuální přístup',
-        'Řešení konkrétních problémů',
-        'Flexibilní termíny',
-        'Online nebo osobně',
-      ],
-    },
-  ]
-
   return (
     <div className="bg-gray-50">
       <section className="bg-primary-700 text-white py-16">
@@ -54,9 +16,9 @@ function Lectures() {
       <section className="py-16">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
-            {lectures.map((lecture, index) => (
+            {courses.map((lecture) => (
               <div
-                key={index}
+                key={lecture.slug}
                 className="bg-white rounded-lg shadow-md overflow-hidden flex flex-col hover:shadow-xl transition-shadow"
               >
                 <div className="bg-primary-600 text-white p-6">
@@ -91,14 +53,18 @@ function Lectures() {
                 <div className="p-6 bg-gray-50 border-t border-gray-200">
                   <div className="flex items-center justify-between mb-4">
                     <span className="text-3xl font-bold text-primary-700">
-                      {lecture.price}
+                      {lecture.priceLabel}
                     </span>
                   </div>
                   <Link
-                    to={`/kontakt?skoleni=${encodeURIComponent(lecture.title)}`}
+                    to={
+                      lecture.price
+                        ? `/objednavka/${lecture.slug}`
+                        : `/kontakt?skoleni=${encodeURIComponent(lecture.title)}`
+                    }
                     className="block w-full text-center btn-primary"
                   >
-                    Objednat školení
+                    {lecture.price ? 'Objednat školení' : 'Domluvit konzultaci'}
                   </Link>
                 </div>
               </div>

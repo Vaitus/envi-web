@@ -6,6 +6,8 @@ import About from './pages/About'
 import Lectures from './pages/Lectures'
 import Contact from './pages/Contact'
 import NewsletterConfirmed from './pages/NewsletterConfirmed'
+import Order from './pages/Order'
+import OrderStatus from './pages/OrderStatus'
 
 function App() {
   return (
@@ -19,6 +21,8 @@ function App() {
             <Route path="/skoleni" element={<Lectures />} />
             <Route path="/kontakt" element={<Contact />} />
             <Route path="/newsletter-potvrzen" element={<NewsletterConfirmed />} />
+            <Route path="/objednavka/stav" element={<OrderStatus />} />
+            <Route path="/objednavka/:slug" element={<Order />} />
           </Routes>
         </main>
         <Footer />
