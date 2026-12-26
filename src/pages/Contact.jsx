@@ -1,13 +1,21 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
+import { useSearchParams } from 'react-router-dom'
 
 function Contact() {
+  const [searchParams] = useSearchParams()
+  const course = searchParams.get('skoleni')
   const [formData, setFormData] = useState({
     name: '',
     email: '',
     phone: '',
-    message: '',
+    message: course ? `Dobrý den, mám zájem o objednání: ${course}.` : '',
   })
   const [status, setStatus] = useState('')
+
+  // The router keeps the previous page's scroll position.
+  useEffect(() => {
+    window.scrollTo(0, 0)
+  }, [])
 
   const handleChange = (e) => {
     setFormData({
