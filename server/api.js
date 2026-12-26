@@ -1,8 +1,12 @@
 import { handleContact, handleNewsletter } from './forms.js'
+import { handleCreateOrder, handleGopayNotification, handleOrderStatus } from './orders.js'
 
 const routes = {
   'POST /api/contact': handleContact,
   'POST /api/newsletter': handleNewsletter,
+  'POST /api/orders': handleCreateOrder,
+  'GET /api/orders': handleOrderStatus,
+  'GET /api/gopay/notify': handleGopayNotification,
 }
 
 export async function handleApi(request, env) {
