@@ -1,3 +1,5 @@
+import { Link } from 'react-router-dom'
+
 function Lectures() {
   const lectures = [
     {
@@ -37,10 +39,6 @@ function Lectures() {
       ],
     },
   ]
-
-  const handleBuyClick = (lectureTitle) => {
-    alert('Pro objednání školení "' + lectureTitle + '" nás prosím kontaktujte prostřednictvím kontaktního formuláře nebo emailu.')
-  }
 
   return (
     <div className="bg-gray-50">
@@ -96,12 +94,12 @@ function Lectures() {
                       {lecture.price}
                     </span>
                   </div>
-                  <button
-                    onClick={() => handleBuyClick(lecture.title)}
-                    className="w-full btn-primary"
+                  <Link
+                    to={`/kontakt?skoleni=${encodeURIComponent(lecture.title)}`}
+                    className="block w-full text-center btn-primary"
                   >
                     Objednat školení
-                  </button>
+                  </Link>
                 </div>
               </div>
             ))}

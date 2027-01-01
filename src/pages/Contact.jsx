@@ -1,13 +1,23 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
+import { useSearchParams } from 'react-router-dom'
+import Honeypot from '../components/Honeypot'
+import { submitForm } from '../submitForm'
 
 function Contact() {
+  const [searchParams] = useSearchParams()
+  const course = searchParams.get('skoleni')
   const [formData, setFormData] = useState({
     name: '',
     email: '',
     phone: '',
-    message: '',
+    message: course ? `Dobrý den, mám zájem o objednání: ${course}.` : '',
   })
   const [status, setStatus] = useState('')
+
+  // The router keeps the previous page's scroll position.
+  useEffect(() => {
+    window.scrollTo(0, 0)
+  }, [])
 
   const handleChange = (e) => {
     setFormData({
@@ -16,11 +26,18 @@ function Contact() {
     })
   }
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault()
-    setStatus('sent')
-    setFormData({ name: '', email: '', phone: '', message: '' })
-    setTimeout(() => setStatus(''), 5000)
+    const website = e.target.elements.website.value
+    setStatus('sending')
+    try {
+      await submitForm('/api/contact', { ...formData, course: course ?? '', website })
+      setStatus('sent')
+      setFormData({ name: '', email: '', phone: '', message: '' })
+    } catch (error) {
+      console.error(error)
+      setStatus('error')
+    }
   }
 
   return (
@@ -46,6 +63,7 @@ function Contact() {
               </p>
 
               <form onSubmit={handleSubmit} className="space-y-6">
+                <Honeypot />
                 <div>
                   <label htmlFor="name" className="block text-sm font-medium text-gray-700 mb-2">
                     Jméno *
@@ -105,13 +123,18 @@ function Contact() {
                   ></textarea>
                 </div>
 
-                <button type="submit" className="w-full btn-primary">
-                  Odeslat zprávu
+                <button type="submit" disabled={status === 'sending'} className="w-full btn-primary disabled:opacity-60">
+                  {status === 'sending' ? 'Odesílání…' : 'Odeslat zprávu'}
                 </button>
 
                 {status === 'sent' && (
-                  <div className="bg-green-50 border border-green-200 text-green-800 px-4 py-3 rounded-lg">
+                  <div role="status" className="bg-green-50 border border-green-200 text-green-800 px-4 py-3 rounded-lg">
                     Děkujeme! Vaše zpráva byla odeslána. Brzy se vám ozveme.
+                  </div>
+                )}
+                {status === 'error' && (
+                  <div role="alert" className="bg-red-50 border border-red-200 text-red-800 px-4 py-3 rounded-lg">
+                    Zprávu se nepodařilo odeslat. Zkuste to prosím později.
                   </div>
                 )}
               </form>
@@ -123,28 +146,6 @@ function Contact() {
               </h2>
 
               <div className="bg-white rounded-lg shadow-md p-8 space-y-6">
-                <div className="flex items-start">
-                  <div className="flex-shrink-0">
-                    <svg
-                      className="w-6 h-6 text-primary-600"
-                      fill="none"
-                      stroke="currentColor"
-                      viewBox="0 0 24 24"
-                    >
-                      <path
-                        strokeLinecap="round"
-                        strokeLinejoin="round"
-                        strokeWidth="2"
-                        d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"
-                      />
-                    </svg>
-                  </div>
-                  <div className="ml-4">
-                    <h3 className="text-lg font-semibold text-gray-900">Email</h3>
-                    <p className="text-gray-600 mt-1">info@envi.cz</p>
-                  </div>
-                </div>
-
                 <div className="flex items-start">
                   <div className="flex-shrink-0">
                     <svg
